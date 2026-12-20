@@ -35,7 +35,7 @@ describe("Check", () => {
             expect(convertToBoolean([])).to.equal(false);
             expect(convertToBoolean({})).to.equal(false);
             expect(convertToBoolean(1 / 0)).to.equal(false); // Infiniy
-            expect(convertToBoolean(("kantbtrue" as any) - 1)).to.equal(false); // NaN
+            expect(convertToBoolean(Number("kantbtrue") - 1)).to.equal(false); // NaN
             expect(convertToBoolean(null)).to.equal(false);
             expect(convertToBoolean(undefined)).to.equal(false);
         });

@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
