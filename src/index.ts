@@ -1,7 +1,7 @@
 /**
  * Testing the number is a float number.
  */
-function isFloatNumber(num) {
+function isFloatNumber(num: number): boolean {
     return Number(num) === num && num % 1 !== 0;
 }
 
@@ -10,16 +10,14 @@ function isFloatNumber(num) {
  *
  * @param {*} value A mixed valueue.
  */
-function convertToBoolean(value) {
-    let result;
+function convertToBoolean(value: unknown): boolean {
+    let result: boolean;
     const valueType = typeof value;
     if ("boolean" === valueType) {
-        result = value;
+        result = (value as boolean);
     } else {
         switch (valueType) {
             case "undefined":
-            case "null":
-            case "NaN":
                 result = false;
                 break;
             case "object":
@@ -31,7 +29,7 @@ function convertToBoolean(value) {
                     } else {
                         result = true;
                     }
-                } else if (0 === Object.keys(value).length) {
+                } else if (0 === Object.keys(value as string).length) {
                     result = false;
                 } else {
                     result = true;
@@ -40,14 +38,14 @@ function convertToBoolean(value) {
             case "number":
             case "string":
                 if ("string" === valueType) {
-                    if (0 === value.length) {
+                    if (0 === (value as string).length) {
                         return false;
                     } else {
-                        if (Object.is(parseInt(value), NaN)) {
+                        if (Object.is(parseInt(value as string), NaN)) {
                             return true;
                         }
 
-                        if (0 === parseInt(value)) {
+                        if (0 === parseInt(value as string)) {
                             return false;
                         }
 
@@ -59,8 +57,8 @@ function convertToBoolean(value) {
                     return false;
                 }
 
-                if (isFloatNumber(value)) {
-                    return value > 0;
+                if (isFloatNumber(value as number)) {
+                    return (value as number) > 0;
                 }
 
                 if (0 >= Number(value)) {
@@ -75,7 +73,7 @@ function convertToBoolean(value) {
                 result = true;
                 break;
             case "function":
-                if ("undefined" === typeof value()) {
+                if ("undefined" === typeof (value as () => void)()) {
                     result = false;
                 } else {
                     result = true;

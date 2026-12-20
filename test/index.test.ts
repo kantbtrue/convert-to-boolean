@@ -1,6 +1,10 @@
-import convertToBoolean from "../src/index.js";
+// Depedencies.
 import { describe, it } from "mocha";
 import { expect } from "chai";
+
+// Files, the test needs to be run on.
+import convertToBoolean from "../src/index.ts";
+
 describe("Check", () => {
     describe("Convert any value to boolean", () => {
         function undefinedFunc() {
@@ -31,7 +35,7 @@ describe("Check", () => {
             expect(convertToBoolean([])).to.equal(false);
             expect(convertToBoolean({})).to.equal(false);
             expect(convertToBoolean(1 / 0)).to.equal(false); // Infiniy
-            expect(convertToBoolean("kantbtrue" - 1)).to.equal(false); // NaN
+            expect(convertToBoolean(("kantbtrue" as any) - 1)).to.equal(false); // NaN
             expect(convertToBoolean(null)).to.equal(false);
             expect(convertToBoolean(undefined)).to.equal(false);
         });
