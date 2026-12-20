@@ -1,6 +1,6 @@
 {
     "name": "convert-to-boolean",
-    "version": "1.0.4",
+    "version": "1.1.0",
     "description": "Convert any value into a boolean value.",
     "files": [
         "dist"
@@ -45,16 +45,16 @@
     "author": "Shashikant Yadav <shashikant1989yadav@gmail.com> (https://shashikant.dev/)",
     "license": "MIT",
     "devDependencies": {
-        "c8": "^8.0.1",
-        "chai": "^4.3.10",
-        "cross-env": "^7.0.3",
-        "eslint": "^8.56.0",
-        "eslint-config-prettier": "^9.1.0",
-        "mocha": "^10.2.0",
+        "c8": "^12.0.0",
+        "chai": "^6.3.0",
+        "cross-env": "^10.1.0",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.2.0",
+        "mocha": "^12.0.3",
         "npm-run-all": "^4.1.5",
-        "prettier": "^3.1.1",
-        "rimraf": "^5.0.5",
-        "vite": "^5.0.10"
+        "prettier": "^3.10.3",
+        "rimraf": "^6.1.5",
+        "vite": "^8.4.4"
     },
     "c8": {
         "all": true,
@@ -68,5 +68,17 @@
         "include": [
             "src"
         ]
+    },
+    "overrides": {
+        "c8": {
+        "test-exclude": {
+            "glob": "^15.0.9",
+            "minimatch": "^11.0.19"
+        }
+        },
+        "mocha": {
+        "glob": "^15.0.9",
+        "minimatch": "^11.0.19"
+        }
     }
 }
