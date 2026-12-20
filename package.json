@@ -5,9 +5,10 @@
     "files": [
         "dist"
     ],
-    "main": "./dist/convert-to-boolean.js",
     "type": "module",
+    "main": "./dist/convert-to-boolean.js",
     "module": "./dist/convert-to-boolean.js",
+    "types": "./dist/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
